@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { UploadCard } from '@/components/UploadCard';
 import { Sidebar } from '@/components/Sidebar';
 import { ChevronDown, ChevronUp, Download, Copy, Check } from 'lucide-react';
+import { API_URL } from '@/lib/api';
 
 interface Citation {
     author: string;
@@ -33,7 +34,7 @@ export default function Home() {
         formData.append('file', file);
 
         try {
-            const response = await fetch('http://localhost:8000/upload', {
+            const response = await fetch(`${API_URL}/upload`, {
                 method: 'POST',
                 body: formData,
             });
